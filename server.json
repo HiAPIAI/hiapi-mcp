@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.hiapi/hiapi-mcp",
+  "title": "HiAPI Remote MCP",
+  "description": "Official HiAPI Remote MCP server for 300+ image, video, audio, and LLM models with OAuth sign-in.",
+  "version": "1.0.0",
+  "websiteUrl": "https://hiapi.ai/en/docs/agent/mcp",
+  "repository": {
+    "url": "https://github.com/HiAPIAI/hiapi-mcp",
+    "source": "github",
+    "id": "1500876868"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.hiapi.ai/mcp"
+    }
+  ]
+}
