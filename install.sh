@@ -2,7 +2,7 @@
 set -euo pipefail
 
 MCP_NAME="hiapi"
-MCP_URL="https://mcp.hiapi.ai/mcp"
+MCP_URL="https://mcp.hiapi.sh/mcp"
 ADD_CMD=(claude mcp add --scope user --transport http "${MCP_NAME}" "${MCP_URL}")
 LOGIN_CMD=(claude mcp login "${MCP_NAME}")
 
