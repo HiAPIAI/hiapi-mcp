@@ -29,17 +29,19 @@ jobs:
               assert p.stat().st_size > 0, f"Required file is empty: {rel}"
 
           data = json.loads(Path("server.json").read_text(encoding="utf-8"))
-          assert data.get("name") == "ai.hiapi/hiapi-mcp", f"Unexpected name: {data.get('name')}"
+          assert data.get("name") == "ai.hiapi/mcp", f"Unexpected name: {data.get('name')}"
           desc = data.get("description", "")
           assert 1 <= len(desc) <= 100, f"description length must be 1..100, got {len(desc)}"
           assert data.get("version"), "Missing version"
+          assert data.get("websiteUrl") == "https://hiapi.ai/en/mcp-server"
           repo = data.get("repository", {})
           assert repo.get("url") == "https://github.com/HiAPIAI/hiapi-mcp"
           assert repo.get("source") == "github"
+          assert repo.get("id") == "1500876868"
           remotes = data.get("remotes", [])
           assert len(remotes) >= 1, "At least one remote transport is required"
           assert remotes[0].get("type") == "streamable-http"
-          assert remotes[0].get("url") == "https://mcp.hiapi.ai/mcp"
+          assert remotes[0].get("url") == "https://mcp.hiapi.sh/mcp"
           print("server.json validated successfully")
           PY
 
@@ -49,7 +51,7 @@ jobs:
           test -x install.sh
           out="$(bash install.sh --dry-run)"
           echo "$out"
-          echo "$out" | grep -Fq "claude mcp add --scope user --transport http hiapi https://mcp.hiapi.ai/mcp"
+          echo "$out" | grep -Fq "claude mcp add --scope user --transport http hiapi https://mcp.hiapi.sh/mcp"
           echo "$out" | grep -Fq "claude mcp login hiapi"
           bash install.sh --help >/dev/null
           echo "install.sh syntax and --dry-run validated successfully"
@@ -60,7 +62,7 @@ jobs:
           import json
           import urllib.request
 
-          url = "https://mcp.hiapi.ai/.well-known/oauth-protected-resource"
+          url = "https://mcp.hiapi.sh/.well-known/oauth-protected-resource"
           req = urllib.request.Request(url, headers={"User-Agent": "hiapi-mcp-ci/1.0"})
           with urllib.request.urlopen(req, timeout=15) as resp:
               status = resp.getcode()
@@ -68,7 +70,7 @@ jobs:
 
           assert status == 200, f"Expected HTTP 200, got {status}"
           meta = json.loads(body)
-          assert meta.get("resource") == "https://mcp.hiapi.ai/mcp", f"Unexpected resource: {meta}"
+          assert meta.get("resource") == "https://mcp.hiapi.sh/mcp", f"Unexpected resource: {meta}"
           auth_servers = meta.get("authorization_servers")
           assert isinstance(auth_servers, list) and len(auth_servers) > 0, f"Missing authorization_servers: {meta}"
           print(f"OAuth metadata OK ({status}): {json.dumps(meta)}")

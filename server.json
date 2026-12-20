@@ -1,10 +1,10 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "ai.hiapi/hiapi-mcp",
-  "title": "HiAPI Remote MCP",
-  "description": "Official HiAPI Remote MCP server for 300+ image, video, audio, and LLM models with OAuth sign-in.",
-  "version": "1.0.0",
-  "websiteUrl": "https://hiapi.ai/en/docs/agent/mcp",
+  "name": "ai.hiapi/mcp",
+  "title": "HiAPI",
+  "description": "Generate images, video, speech, music and text with 300+ AI models via OAuth or API key.",
+  "version": "0.5.3",
+  "websiteUrl": "https://hiapi.ai/en/mcp-server",
   "repository": {
     "url": "https://github.com/HiAPIAI/hiapi-mcp",
     "source": "github",
@@ -13,7 +13,21 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://mcp.hiapi.ai/mcp"
+      "url": "https://mcp.hiapi.sh/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional if your client supports OAuth sign-in. Otherwise send your HiAPI API key as a Bearer token (https://hiapi.ai/en/dashboard/api-keys).",
+          "value": "Bearer {api_key}",
+          "isSecret": true,
+          "variables": {
+            "api_key": {
+              "description": "HiAPI API key",
+              "isSecret": true
+            }
+          }
+        }
+      ]
     }
   ]
 }
