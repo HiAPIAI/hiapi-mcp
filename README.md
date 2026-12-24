@@ -4,7 +4,7 @@
 
 English · [简体中文](README.zh-CN.md)
 
-Official Remote MCP setup for [HiAPI](https://hiapi.ai/en/mcp-server). Connect Claude Code, Codex, Cursor, Windsurf, VS Code, and other MCP clients to 300+ image, video, audio, and LLM models over Streamable HTTP.
+Official Remote MCP setup for [HiAPI](https://hiapi.ai/en/mcp-server). Connect Claude Code, Codex, Cursor, Windsurf, VS Code, and other MCP clients to 150+ image, video, audio, and LLM models over Streamable HTTP.
 
 - **Endpoint**: `https://mcp.hiapi.sh/mcp` (Streamable HTTP)
 - **Authentication**: Browser OAuth 2.1 + PKCE with Dynamic Client Registration — no manual API key pasting
